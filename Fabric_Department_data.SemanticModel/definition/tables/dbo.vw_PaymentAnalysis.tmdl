@@ -1,0 +1,38 @@
+table 'dbo.vw_PaymentAnalysis'
+	lineageTag: 4fe34505-4da3-4b26-9bef-ae5c771b18d1
+
+	/// Adds up TotalAmountProcessed across all dbo.vw_PaymentAnalysis rows in the current filter context.
+	measure 'Total Payment Processed' = SUM('dbo.vw_PaymentAnalysis'[TotalAmountProcessed])
+		formatString: #,0.00
+		lineageTag: eea68912-8ee2-4b37-acee-f62747277f71
+
+	column PaymentType
+		dataType: string
+		lineageTag: 7264336c-7adc-4b4b-9efe-59beac0e7d1f
+		summarizeBy: none
+		sourceColumn: PaymentType
+
+	column PaymentsCount
+		dataType: int64
+		lineageTag: 7f498dfa-14e2-45cc-9aab-071a7b18f65e
+		summarizeBy: sum
+		sourceColumn: PaymentsCount
+
+	column TotalAmountProcessed
+		dataType: int64
+		lineageTag: 8204a92c-47f7-4c8e-ac97-83c34a18705f
+		summarizeBy: sum
+		sourceColumn: TotalAmountProcessed
+
+	partition 'dbo.vw_PaymentAnalysis' = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [PaymentType = Text.Type, PaymentsCount = Int64.Type, TotalAmountProcessed = Int64.Type], {
+						{"No Charge", 3330, 95940},
+						{"Credit Card", 3340, 95200},
+						{"Cash", 3330, 94790}
+					})
+				in
+					Source
+

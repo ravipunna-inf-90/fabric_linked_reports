@@ -1,0 +1,80 @@
+table 'dbo.Medallion'
+	lineageTag: 2c2e4c88-f6b2-49bd-8576-a2af23e50b93
+
+	column MedallionID
+		dataType: int64
+		lineageTag: dd2b404b-ef19-4a42-9071-8cada0b40d94
+		summarizeBy: sum
+		sourceColumn: MedallionID
+
+	column MedallionBKey
+		dataType: string
+		lineageTag: 639a2f24-90d8-4637-be8f-cc85d6639b31
+		summarizeBy: none
+		sourceColumn: MedallionBKey
+
+	column MedallionCode
+		dataType: string
+		lineageTag: 602bace5-d887-4148-b09d-6b85d9cc554e
+		summarizeBy: none
+		sourceColumn: MedallionCode
+
+	partition 'dbo.Medallion' = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [MedallionID = Int64.Type, MedallionBKey = Text.Type, MedallionCode = Text.Type], {
+						{1, "MED000001", "MED000001"},
+						{2, "MED000002", "MED000002"},
+						{3, "MED000003", "MED000003"},
+						{4, "MED000004", "MED000004"},
+						{5, "MED000005", "MED000005"},
+						{6, "MED000006", "MED000006"},
+						{7, "MED000007", "MED000007"},
+						{8, "MED000008", "MED000008"},
+						{9, "MED000009", "MED000009"},
+						{10, "MED000010", "MED000010"},
+						{11, "MED000011", "MED000011"},
+						{12, "MED000012", "MED000012"},
+						{13, "MED000013", "MED000013"},
+						{14, "MED000014", "MED000014"},
+						{15, "MED000015", "MED000015"},
+						{16, "MED000016", "MED000016"},
+						{17, "MED000017", "MED000017"},
+						{18, "MED000018", "MED000018"},
+						{19, "MED000019", "MED000019"},
+						{20, "MED000020", "MED000020"},
+						{21, "MED000021", "MED000021"},
+						{22, "MED000022", "MED000022"},
+						{23, "MED000023", "MED000023"},
+						{24, "MED000024", "MED000024"},
+						{25, "MED000025", "MED000025"},
+						{26, "MED000026", "MED000026"},
+						{27, "MED000027", "MED000027"},
+						{28, "MED000028", "MED000028"},
+						{29, "MED000029", "MED000029"},
+						{30, "MED000030", "MED000030"},
+						{31, "MED000031", "MED000031"},
+						{32, "MED000032", "MED000032"},
+						{33, "MED000033", "MED000033"},
+						{34, "MED000034", "MED000034"},
+						{35, "MED000035", "MED000035"},
+						{36, "MED000036", "MED000036"},
+						{37, "MED000037", "MED000037"},
+						{38, "MED000038", "MED000038"},
+						{39, "MED000039", "MED000039"},
+						{40, "MED000040", "MED000040"},
+						{41, "MED000041", "MED000041"},
+						{42, "MED000042", "MED000042"},
+						{43, "MED000043", "MED000043"},
+						{44, "MED000044", "MED000044"},
+						{45, "MED000045", "MED000045"},
+						{46, "MED000046", "MED000046"},
+						{47, "MED000047", "MED000047"},
+						{48, "MED000048", "MED000048"},
+						{49, "MED000049", "MED000049"},
+						{50, "MED000050", "MED000050"}
+					})
+				in
+					Source
+
