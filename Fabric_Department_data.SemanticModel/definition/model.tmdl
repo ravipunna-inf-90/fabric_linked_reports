@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["dbo.Date","dbo.Geography","dbo.HackneyLicense","dbo.Medallion","dbo.Time","dbo.Trip","dbo.Weather","dbo.vw_PaymentAnalysis"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'dbo.Date'
+ref table 'dbo.Geography'
+ref table 'dbo.HackneyLicense'
+ref table 'dbo.Medallion'
+ref table 'dbo.Time'
+ref table 'dbo.Trip'
+ref table 'dbo.Weather'
+ref table 'dbo.vw_PaymentAnalysis'
+ref table DateTableTemplate_c1b49702-a9a7-476f-8daa-87c4a3faebc0
+ref table LocalDateTable_a5cc059e-43d8-43f8-acd2-6530e4fdc39d
+ref table LocalDateTable_985f25ce-e7a3-472a-86a4-b7eab2a0902b
+ref table LocalDateTable_de23ba5f-c2c4-4a76-b2ce-c273201e5e8c
+ref table LocalDateTable_e1afcef5-83fc-41ee-8c51-b396427081dc
+ref table LocalDateTable_91da39fc-22ec-4966-b1ef-cf1a74c56de8
+ref table LocalDateTable_4dce272a-b540-4526-88c3-b0b7ab35cdcc
+ref table LocalDateTable_0e1ac638-7319-4f4b-93c1-916f8eddbd93
+

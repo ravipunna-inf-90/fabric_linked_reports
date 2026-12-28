@@ -1,0 +1,104 @@
+table 'dbo.Geography'
+	lineageTag: e6dfa37c-1ebc-4e74-bea2-eeab7653fe17
+
+	column GeographyID
+		dataType: int64
+		lineageTag: daeecc66-ccf2-4cc4-9978-5e0d52df5d0b
+		summarizeBy: sum
+		sourceColumn: GeographyID
+
+	column ZipCodeBKey
+		dataType: int64
+		lineageTag: 4b8dd0cc-57bb-423e-b337-70f9fe44d121
+		summarizeBy: sum
+		sourceColumn: ZipCodeBKey
+
+	column County
+		dataType: string
+		lineageTag: 918d9ac5-4956-42ac-8dc7-e3db9cf68f96
+		summarizeBy: none
+		sourceColumn: County
+
+	column City
+		dataType: string
+		lineageTag: bf210342-f850-4d9a-b23f-7f5f31d79ac0
+		summarizeBy: none
+		sourceColumn: City
+
+	column State
+		dataType: string
+		lineageTag: 6cc14310-14fc-44e0-95bd-09abe593c94f
+		summarizeBy: none
+		sourceColumn: State
+
+	column Country
+		dataType: string
+		lineageTag: ae4c5cb6-971f-4ba0-88f5-79f8cfeacb48
+		summarizeBy: none
+		sourceColumn: Country
+
+	column ZipCode
+		dataType: int64
+		lineageTag: 6aa7eecd-edb3-42a3-b854-89b01fe6dbc3
+		summarizeBy: sum
+		sourceColumn: ZipCode
+
+	partition 'dbo.Geography' = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [GeographyID = Int64.Type, ZipCodeBKey = Int64.Type, County = Text.Type, City = Text.Type, State = Text.Type, Country = Text.Type, ZipCode = Int64.Type], {
+						{1, 10001, "Manhattan County", "New York", "NY", "USA", 10001},
+						{2, 10002, "Manhattan County", "New York", "NY", "USA", 10002},
+						{3, 10003, "Manhattan County", "New York", "NY", "USA", 10003},
+						{4, 10004, "Manhattan County", "New York", "NY", "USA", 10004},
+						{5, 10005, "Manhattan County", "New York", "NY", "USA", 10005},
+						{6, 10006, "Manhattan County", "New York", "NY", "USA", 10006},
+						{7, 10007, "Manhattan County", "New York", "NY", "USA", 10007},
+						{8, 10008, "Manhattan County", "New York", "NY", "USA", 10008},
+						{9, 10009, "Manhattan County", "New York", "NY", "USA", 10009},
+						{10, 10010, "Manhattan County", "New York", "NY", "USA", 10010},
+						{11, 11201, "Kings County", "New York", "NY", "USA", 11201},
+						{12, 11202, "Kings County", "New York", "NY", "USA", 11202},
+						{13, 11203, "Kings County", "New York", "NY", "USA", 11203},
+						{14, 11204, "Kings County", "New York", "NY", "USA", 11204},
+						{15, 11205, "Kings County", "New York", "NY", "USA", 11205},
+						{16, 11206, "Kings County", "New York", "NY", "USA", 11206},
+						{17, 11207, "Kings County", "New York", "NY", "USA", 11207},
+						{18, 11208, "Kings County", "New York", "NY", "USA", 11208},
+						{19, 11209, "Kings County", "New York", "NY", "USA", 11209},
+						{20, 11210, "Kings County", "New York", "NY", "USA", 11210},
+						{21, 11101, "Queens County", "New York", "NY", "USA", 11101},
+						{22, 11102, "Queens County", "New York", "NY", "USA", 11102},
+						{23, 11103, "Queens County", "New York", "NY", "USA", 11103},
+						{24, 11104, "Queens County", "New York", "NY", "USA", 11104},
+						{25, 11105, "Queens County", "New York", "NY", "USA", 11105},
+						{26, 11106, "Queens County", "New York", "NY", "USA", 11106},
+						{27, 11107, "Queens County", "New York", "NY", "USA", 11107},
+						{28, 11108, "Queens County", "New York", "NY", "USA", 11108},
+						{29, 11109, "Queens County", "New York", "NY", "USA", 11109},
+						{30, 11110, "Queens County", "New York", "NY", "USA", 11110},
+						{31, 10401, "Bronx County", "New York", "NY", "USA", 10401},
+						{32, 10402, "Bronx County", "New York", "NY", "USA", 10402},
+						{33, 10403, "Bronx County", "New York", "NY", "USA", 10403},
+						{34, 10404, "Bronx County", "New York", "NY", "USA", 10404},
+						{35, 10405, "Bronx County", "New York", "NY", "USA", 10405},
+						{36, 10406, "Bronx County", "New York", "NY", "USA", 10406},
+						{37, 10407, "Bronx County", "New York", "NY", "USA", 10407},
+						{38, 10408, "Bronx County", "New York", "NY", "USA", 10408},
+						{39, 10409, "Bronx County", "New York", "NY", "USA", 10409},
+						{40, 10410, "Bronx County", "New York", "NY", "USA", 10410},
+						{41, 10301, "Richmond County", "New York", "NY", "USA", 10301},
+						{42, 10302, "Richmond County", "New York", "NY", "USA", 10302},
+						{43, 10303, "Richmond County", "New York", "NY", "USA", 10303},
+						{44, 10304, "Richmond County", "New York", "NY", "USA", 10304},
+						{45, 10305, "Richmond County", "New York", "NY", "USA", 10305},
+						{46, 10306, "Richmond County", "New York", "NY", "USA", 10306},
+						{47, 10307, "Richmond County", "New York", "NY", "USA", 10307},
+						{48, 10308, "Richmond County", "New York", "NY", "USA", 10308},
+						{49, 10309, "Richmond County", "New York", "NY", "USA", 10309},
+						{50, 10310, "Richmond County", "New York", "NY", "USA", 10310}
+					})
+				in
+					Source
+

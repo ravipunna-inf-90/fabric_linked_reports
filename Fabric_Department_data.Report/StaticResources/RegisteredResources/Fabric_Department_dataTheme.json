@@ -1,0 +1,22 @@
+{
+  "name": "Fabric_Department_dataTheme",
+  "dataColors": [
+    "#B5334E",
+    "#BFBFBF",
+    "#8B1E3B",
+    "#64748B",
+    "#22C55E",
+    "#EF4444"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0F172A",
+  "tableAccent": "#B5334E",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI"
+    },
+    "title": {
+      "fontFace": "Segoe UI"
+    }
+  }
+}

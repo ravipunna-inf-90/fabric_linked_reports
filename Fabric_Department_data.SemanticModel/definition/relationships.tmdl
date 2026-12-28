@@ -1,0 +1,63 @@
+relationship 540ff96c-fb75-43ee-a35e-7f3f2b47ba2f
+	fromColumn: 'dbo.Trip'.DateID
+	toColumn: 'dbo.Date'.DateID
+
+relationship 0ecdc4b9-7ca9-455f-a8db-cdfe34b8ab6b
+	fromColumn: 'dbo.Trip'.HackneyLicenseID
+	toColumn: 'dbo.HackneyLicense'.HackneyLicenseID
+
+relationship 641ed291-caac-4e77-b1c0-16ba472cdc95
+	fromColumn: 'dbo.Trip'.MedallionID
+	toColumn: 'dbo.Medallion'.MedallionID
+
+relationship 01dfc6d5-5d3f-418e-9f17-72508b05162d
+	fromColumn: 'dbo.Trip'.DateID
+	toColumn: 'dbo.Weather'.DateID
+
+relationship 8797c8f8-1c14-436c-9803-5d95da72c1d0
+	fromColumn: 'dbo.Trip'.PaymentType
+	toColumn: 'dbo.vw_PaymentAnalysis'.PaymentType
+
+relationship bb6b0c20-87d4-4480-97e2-f2d9ad486bd1
+	fromColumn: 'dbo.Weather'.GeographyID
+	toColumn: 'dbo.Geography'.GeographyID
+
+relationship dc1edbbd-d346-42a0-8979-32bc2b73f851
+	fromColumn: 'dbo.Trip'.PickupTimeID
+	toColumn: 'dbo.Time'.TimeID
+
+relationship 93c7f327-9be1-40d5-8dbb-b735ce4caf7c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dbo.Date'.Date
+	toColumn: LocalDateTable_a5cc059e-43d8-43f8-acd2-6530e4fdc39d.Date
+
+relationship aa375f4a-9690-47bf-9b20-95f027e4bb91
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dbo.Date'.FirstDayOfMonth
+	toColumn: LocalDateTable_985f25ce-e7a3-472a-86a4-b7eab2a0902b.Date
+
+relationship f79c9256-4e8f-4343-8a2a-629cc2638f02
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dbo.Date'.LastDayOfMonth
+	toColumn: LocalDateTable_de23ba5f-c2c4-4a76-b2ce-c273201e5e8c.Date
+
+relationship 84b3cbfc-ea54-4c56-b239-1d1b931b3fd0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dbo.Date'.FirstDayOfQuarter
+	toColumn: LocalDateTable_e1afcef5-83fc-41ee-8c51-b396427081dc.Date
+
+relationship 08c4f881-c3d2-4d89-83b1-c6743ccacd83
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dbo.Date'.LastDayOfQuarter
+	toColumn: LocalDateTable_91da39fc-22ec-4966-b1ef-cf1a74c56de8.Date
+
+relationship 82684396-e3a1-4279-8387-b92944834cb9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dbo.Date'.FirstDayOfYear
+	toColumn: LocalDateTable_4dce272a-b540-4526-88c3-b0b7ab35cdcc.Date
+
+relationship 3efd9f8b-aa2e-434d-b90c-83c0f8c7f406
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dbo.Date'.LastDayOfYear
+	toColumn: LocalDateTable_0e1ac638-7319-4f4b-93c1-916f8eddbd93.Date
+

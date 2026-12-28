@@ -1,0 +1,55 @@
+table 'dbo.HackneyLicense'
+	lineageTag: 23cabd3a-e6fd-494c-8f23-cde91b73f3a6
+
+	column HackneyLicenseID
+		dataType: int64
+		lineageTag: 2bc590c6-96d6-4573-9e6f-47345d359283
+		summarizeBy: sum
+		sourceColumn: HackneyLicenseID
+
+	column HackneyLicenseBKey
+		dataType: string
+		lineageTag: 55e8e521-72f8-4228-b3a8-bdcf56b52d45
+		summarizeBy: none
+		sourceColumn: HackneyLicenseBKey
+
+	column HackneyLicenseCode
+		dataType: string
+		lineageTag: 26f65f7e-9d64-4fb3-a41a-b789dc808f03
+		summarizeBy: none
+		sourceColumn: HackneyLicenseCode
+
+	partition 'dbo.HackneyLicense' = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [HackneyLicenseID = Int64.Type, HackneyLicenseBKey = Text.Type, HackneyLicenseCode = Text.Type], {
+						{1, "HLN000001", "HLN000001"},
+						{2, "HLN000002", "HLN000002"},
+						{3, "HLN000003", "HLN000003"},
+						{4, "HLN000004", "HLN000004"},
+						{5, "HLN000005", "HLN000005"},
+						{6, "HLN000006", "HLN000006"},
+						{7, "HLN000007", "HLN000007"},
+						{8, "HLN000008", "HLN000008"},
+						{9, "HLN000009", "HLN000009"},
+						{10, "HLN000010", "HLN000010"},
+						{11, "HLN000011", "HLN000011"},
+						{12, "HLN000012", "HLN000012"},
+						{13, "HLN000013", "HLN000013"},
+						{14, "HLN000014", "HLN000014"},
+						{15, "HLN000015", "HLN000015"},
+						{16, "HLN000016", "HLN000016"},
+						{17, "HLN000017", "HLN000017"},
+						{18, "HLN000018", "HLN000018"},
+						{19, "HLN000019", "HLN000019"},
+						{20, "HLN000020", "HLN000020"},
+						{21, "HLN000021", "HLN000021"},
+						{22, "HLN000022", "HLN000022"},
+						{23, "HLN000023", "HLN000023"},
+						{24, "HLN000024", "HLN000024"},
+						{25, "HLN000025", "HLN000025"}
+					})
+				in
+					Source
+
